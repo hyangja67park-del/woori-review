@@ -136,8 +136,8 @@ main{max-width:980px;margin:0 auto;padding:0 16px}
 .tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:#f1f4f8;color:#55637a;letter-spacing:-.1px}
 .tag.prod{background:#eaf1fb;color:#1d5288}
 .tag.sym{background:#f5f2fb;color:#5b4a91}
-.card-text{font-size:16.5px;line-height:1.78;color:var(--ink);letter-spacing:-.2px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-.card-text.clamped{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.card-text{font-size:17px;line-height:1.8;color:var(--ink);letter-spacing:-.2px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.card-text.clamped{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
 .card-text mark{background:linear-gradient(transparent 58%,#ffe6a8 58%);color:inherit;padding:0 1px;border-radius:2px;font-weight:800}
 .more-text{margin-top:8px;border:0;background:transparent;color:var(--navy-3);font-size:13.5px;font-weight:800;cursor:pointer;padding:2px 0}
 .more-text:hover{text-decoration:underline}

@@ -160,6 +160,7 @@
     }
     var t = out.join('\n').replace(/\n{3,}/g, '\n\n').replace(/[ \t]{2,}/g, ' ').trim();
     t = t.replace(/([가-힣])\.([가-힣])/g, '$1 $2');
+    t = t.replace(/(?<!\n)\n(?!\n)/g, ' ').replace(/ {2,}/g, ' ').trim();
     return t;
   }
 
@@ -391,12 +392,13 @@
 
   function cardHTML(r, idx, tokens) {
     var rank = idx + 1;
+    var body = r.text.replace(/\n{2,}/g, '\n');
     var cls = rank === 1 ? ' top1' : rank === 2 ? ' top2' : rank === 3 ? ' top3' : '';
     var tags = r.tags.map(function (t) {
       var isP = PRODUCT_SET[t];
       return '<span class="tag ' + (isP ? 'prod' : 'sym') + '">' + esc(t) + '</span>';
     }).join('');
-    var long = r.text.length > 190;
+    var long = body.length > 170;
     return '' +
       '<article class="card" style="animation-delay:' + Math.min(idx, 8) * 28 + 'ms">' +
         '<div class="card-head">' +
@@ -408,7 +410,7 @@
             '<span>복사</span></button>' +
         '</div>' +
         '<div class="tags">' + tags + '</div>' +
-        '<div class="card-text' + (long ? ' clamped' : '') + '">' + highlight(r.text, tokens) + '</div>' +
+        '<div class="card-text' + (long ? ' clamped' : '') + '">' + highlight(body, tokens) + '</div>' +
         (long ? '<button class="more-text" type="button" data-more="' + idx + '">더 보기</button>' : '') +
       '</article>';
   }
@@ -443,6 +445,11 @@
     }
     var slice = res.items.slice(0, shown);
     list.innerHTML = slice.map(function (r, i) { return cardHTML(r, i, res.tokens); }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('.card'), function (card) {
+      var tx = card.querySelector('.card-text');
+      var btn = card.querySelector('.more-text');
+      if (btn && tx && tx.scrollHeight <= tx.clientHeight + 2) { btn.remove(); tx.classList.remove('clamped'); }
+    });
     var moreBtn = $('moreBtn');
     if (total > shown) {
       moreBtn.hidden = false;
@@ -456,7 +463,7 @@
   function doCopy(idx, btn) {
     var r = currentResults[idx];
     if (!r) return;
-    var text = r.text;
+    var text = r.text.replace(/\n{2,}/g, '\n');
     function done() {
       btn.classList.add('done');
       btn.querySelector('span').textContent = '복사됨';
