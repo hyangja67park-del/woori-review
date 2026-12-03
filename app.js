@@ -660,6 +660,9 @@
   }
 
   function init() {
+    if (window.matchMedia('(max-width:720px)').matches) {
+      $('q').placeholder = '제품명이나 증상으로 검색 (예: 라파402)';
+    }
     loadAdded();
     bind();
     $('list').innerHTML = '<div class="skel"></div><div class="skel" style="margin-top:14px"></div><div class="skel" style="margin-top:14px"></div>';
