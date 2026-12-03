@@ -5,5 +5,6 @@
 .cap{color:#fff;font-size:12px;margin-bottom:6px}
 iframe{border:0;display:block;width:390px;height:844px}</style></head>
 <body>
-<div><div class="cap">iPhone 390 × 844</div><div class="frame"><iframe src="index.html?v=5"></iframe></div></div>
+<div><div class="cap">iPhone 390 × 844</div><div class="frame"><iframe id="fr" src="index.html"></iframe></div></div>
+<script>document.getElementById('fr').src = 'index.html?v=' + Date.now();</script>
 </body></html>
