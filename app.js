@@ -344,7 +344,10 @@
   function search(q) {
     var raw = q.trim();
     if (!raw) {
-      var arr = ALL.slice().sort(function (a, b) { return b.score - a.score || (a.date < b.date ? 1 : -1); });
+      var arr = ALL.slice().sort(function (a, b) {
+        if (sortMode === 'date') return a.date < b.date ? 1 : a.date > b.date ? -1 : b.score - a.score;
+        return b.score - a.score || (a.date < b.date ? 1 : -1);
+      });
       return { items: arr, tokens: [] };
     }
     var toks = raw.toLowerCase().split(/[\s,]+/).filter(Boolean).map(function (t) { return SYN[t] || t; });
@@ -424,8 +427,8 @@
     var total = res.items.length;
 
     if (!q) {
-      title.textContent = '최근 인기 체험담';
-      sub.textContent = '중요도 순 상위 ' + Math.min(10, total) + '건 · 전체 ' + fmt(ALL.length) + '건';
+      title.textContent = sortMode === 'date' ? '최신 체험담' : '최근 인기 체험담';
+      sub.textContent = (sortMode === 'date' ? '최신순' : '중요도 순') + ' 상위 ' + Math.min(10, total) + '건 · 전체 ' + fmt(ALL.length) + '건';
     } else {
       title.innerHTML = '<span class="hl">' + esc(q) + '</span> 검색 결과';
       sub.textContent = (sortMode === 'date' ? '최신순' : '중요도 순') + ' · 총 ' + fmt(total) + '건' +
