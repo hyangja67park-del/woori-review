@@ -100,7 +100,7 @@
 
   /* ---------------- 개인정보 마스킹 ---------------- */
   function maskName(name) {
-    var n = String(name || '').trim().replace(/^[\W_]+/, '');
+    var n = String(name || '').trim().replace(/^[^0-9A-Za-z가-힣_]+/, '');
     if (!n || n === '(알 수 없음)' || n === '알수없음') return '익명';
     var pm = n.match(/[\(\[]([가-힣]{3,4})[\)\]]/);
     if (pm) n = pm[1];
