@@ -216,8 +216,13 @@ main{max-width:980px;margin:0 auto;padding:0 16px}
   .search-box{padding-left:16px;border-radius:15px}
   #q{font-size:16.5px;padding:12px 0}
   #q::placeholder{font-size:14px}
-  .chip-label{flex-basis:30px;font-size:11px}
+  .chip-row{align-items:center}
+  .chip-label{flex-basis:30px;font-size:11px;padding-top:0}
+  .chip-list{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 2px 4px}
+  .chip-list::-webkit-scrollbar{display:none}
   .chip{font-size:13px;padding:6px 12px}
+  .search-hint{font-size:12px;margin-top:8px}
+  .results-head{margin-bottom:12px}
   .results{padding-top:24px}
   .results-meta h2{font-size:19px}
   .card{padding:16px 16px 15px;border-radius:16px}
