@@ -121,7 +121,7 @@ main{max-width:980px;margin:0 auto;padding:0 16px}
 .rank.top2{background:linear-gradient(145deg,#e3e8ee,#c6ced8);color:#3a4452}
 .rank.top3{background:linear-gradient(145deg,#f0cba8,#d7a273);color:#46301a}
 .who{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
-.card-title{font-size:17px;font-weight:800;line-height:1.4;letter-spacing:-.45px;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.card-title{font-size:18px;font-weight:800;line-height:1.4;letter-spacing:-.45px;color:var(--ink);margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .card-title .t-date{font-weight:700;color:#8494a9;letter-spacing:-.2px}
 .card-title .t-prod{color:#1d5288}
 .who .meta{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
@@ -231,7 +231,7 @@ main{max-width:980px;margin:0 auto;padding:0 16px}
   .rank{width:40px;height:40px;font-size:13.5px;border-radius:12px}
   .card-text{font-size:16px;line-height:1.75}
   .copy-btn{padding:7px 11px;font-size:12.5px}
-  .who .card-title{font-size:15.5px;letter-spacing:-.35px}
+  .who .card-title{font-size:16px;letter-spacing:-.35px}
   .tools{width:100%;justify-content:space-between}
   .upload-btn span{display:none}
   .upload-btn{padding:8px 10px}
