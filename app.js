@@ -83,6 +83,7 @@
   var sortMode = 'score';
   var shown = 10;
   var currentResults = [];
+  var currentQProds = [];
   var searchTimer = null;
 
   /* ---------------- utils ---------------- */
@@ -379,6 +380,42 @@
     return { items: results.map(function (x) { return x.r; }), tokens: expanded };
   }
 
+  /* ---------------- 카드 제목 ---------------- */
+  function starName(name) {
+    return String(name || '익명').replace(/O+$/, function (m) { return new Array(m.length + 1).join('*'); });
+  }
+  function shownDate(r) {
+    var d = String(r.date || '');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d.replace(/-/g, '.');
+    return String(r.yearMonth || '').replace(/-/g, '.');
+  }
+  function queryProducts(q) {
+    var raw = String(q || '').trim().toLowerCase();
+    if (!raw) return [];
+    var out = [];
+    raw.split(/[\s,]+/).forEach(function (t) {
+      if (!t) return;
+      var vs = tokenVariants(SYN[t] || t);
+      for (var i = 0; i < vs.length; i++) {
+        if (PRODUCT_SET[vs[i]] && out.indexOf(vs[i]) === -1) out.push(vs[i]);
+      }
+    });
+    return out;
+  }
+  function reviewProduct(r, qProds) {
+    var tags = r.tags || [], i;
+    for (i = 0; i < qProds.length; i++) {
+      if (tags.indexOf(qProds[i]) !== -1) return qProds[i];
+    }
+    for (i = 0; i < tags.length; i++) {
+      if (PRODUCT_SET[tags[i]]) return tags[i];
+    }
+    return '제품';
+  }
+  function reviewTitle(r, qProds) {
+    return starName(r.author) + '(' + shownDate(r) + ') ' + reviewProduct(r, qProds) + ' 체험담';
+  }
+
   function highlight(text, tokens) {
     if (!tokens.length) return esc(text);
     var alts = tokens.filter(Boolean).sort(function (a, b) { return b.length - a.length; }).map(escRe);
@@ -393,7 +430,7 @@
     return out + esc(text.slice(last));
   }
 
-  function cardHTML(r, idx, tokens) {
+  function cardHTML(r, idx, tokens, qProds) {
     var rank = idx + 1;
     var body = r.text.replace(/\n{2,}/g, '\n');
     var cls = rank === 1 ? ' top1' : rank === 2 ? ' top2' : rank === 3 ? ' top3' : '';
@@ -402,12 +439,17 @@
       return '<span class="tag ' + (isP ? 'prod' : 'sym') + '">' + esc(t) + '</span>';
     }).join('');
     var long = body.length > 170;
+    var title = '<span class="t-name">' + esc(starName(r.author)) + '</span>' +
+      '<span class="t-date">(' + esc(shownDate(r)) + ')</span> ' +
+      '<span class="t-prod">' + esc(reviewProduct(r, qProds)) + '</span> 체험담';
     return '' +
       '<article class="card" style="animation-delay:' + Math.min(idx, 8) * 28 + 'ms">' +
         '<div class="card-head">' +
           '<div class="rank' + cls + '">' + rank + '위</div>' +
-          '<div class="who"><span class="name">' + esc(r.author) + '</span>' +
-            '<span class="meta">' + esc(r.yearMonth) + '<span class="sep"></span>' + (r.added ? '추가한 체험담' : '우리그룹 사장님') + '</span></div>' +
+          '<div class="who">' +
+            '<h3 class="card-title">' + title + '</h3>' +
+            '<span class="meta">' + (r.added ? '추가한 체험담' : '우리그룹 사장님') + '</span>' +
+          '</div>' +
           '<button class="copy-btn" type="button" data-copy="' + idx + '" aria-label="체험담 복사">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M15 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v8.5A1.5 1.5 0 0 0 5 15h1.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>' +
             '<span>복사</span></button>' +
@@ -422,6 +464,7 @@
     var q = query;
     var res = search(q);
     currentResults = res.items;
+    currentQProds = queryProducts(q);
     var list = $('list');
     var title = $('resultTitle'), sub = $('resultSub');
     var total = res.items.length;
@@ -447,7 +490,7 @@
       return;
     }
     var slice = res.items.slice(0, shown);
-    list.innerHTML = slice.map(function (r, i) { return cardHTML(r, i, res.tokens); }).join('');
+    list.innerHTML = slice.map(function (r, i) { return cardHTML(r, i, res.tokens, currentQProds); }).join('');
     Array.prototype.forEach.call(list.querySelectorAll('.card'), function (card) {
       var tx = card.querySelector('.card-text');
       var btn = card.querySelector('.more-text');
@@ -466,7 +509,7 @@
   function doCopy(idx, btn) {
     var r = currentResults[idx];
     if (!r) return;
-    var text = r.text.replace(/\n{2,}/g, '\n');
+    var text = reviewTitle(r, currentQProds) + '\n\n' + r.text.replace(/\n{2,}/g, '\n');
     function done() {
       btn.classList.add('done');
       btn.querySelector('span').textContent = '복사됨';
