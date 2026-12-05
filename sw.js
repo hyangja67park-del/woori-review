@@ -6,7 +6,7 @@
    · 파일을 고쳐 배포할 때는 아래 VERSION 날짜만 바꾸면 옛 캐시가 지워집니다.
    ========================================================================== */
 
-const VERSION = 'woori-review-2026-12-05-2';
+const VERSION = 'woori-review-2026-12-05-3';
 const CACHE_NAME = VERSION;
 
 const CORE = [
@@ -14,7 +14,7 @@ const CORE = [
   './index.html',
   './style.css?v=20261203c',
   './app.js?v=20261203b',
-  './pwa-install.css?v=2',
+  './pwa-install.css?v=3',
   './pwa-install.js?v=2',
   './manifest.webmanifest',
   './data/reviews.json',

@@ -230,6 +230,8 @@ body.pwa-modal-open { overflow: hidden; }
   cursor: pointer;
 }
 .pwa-modal-ok:active { transform: translateY(1px); }
+.pwa-modal-ok:focus-visible { outline: 3px solid rgba(14, 42, 71, .45); outline-offset: 2px; }
+.pwa-modal-x:focus-visible { outline: 2px solid var(--navy); outline-offset: -3px; }
 
 /* ── 알림 ──────────────────────────────────────────────────────────────── */
 .pwa-toast {
